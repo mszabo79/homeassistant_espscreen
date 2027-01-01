@@ -13,6 +13,9 @@ esp32:
       CONFIG_SPIRAM_RODATA: "y"
     advanced:
       compiler_optimization: PERF
+      # V0.59: measured loop stack minimum 7764 B at 16 KiB; retain 5716 B
+      # theoretical margin after reclaiming 2048 B of internal static RAM.
+      loop_task_stack_size: 14336
 
 esphome:
   min_version: 2026.11.2
@@ -191,3 +194,10 @@ select:
           else return;
           ESP_LOGI("7c_rgb", "Restart policy: %s", std::string(x.c_str(), x.size()).c_str());
           id(box_lcd_restart).publish_state(x);
+
+# Native ESPHome recovery path: next boot starts only essential OTA/network services.
+# Does not change normal display/audio operation or OTA authentication.
+button:
+  - platform: safe_mode
+    name: "7C OTA maintenance (safe mode)"
+    entity_category: config

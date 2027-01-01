@@ -31,6 +31,8 @@ esp_afe:
   vad_mute_playback: false
   memory_alloc_mode: more_psram
   # V0.26: CPU bridge storage only; retain DMA and task memory policies.
+  # V0.59: CPU-only split-frame scratch; DMA and task stacks unchanged.
+  feed_buf_in_psram: true
   feed_ring_in_psram: true
   fetch_ring_in_psram: true
   afe_linear_gain: 1.0
