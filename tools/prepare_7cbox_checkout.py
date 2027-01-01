@@ -24,7 +24,7 @@ TRANSLATIONS = Path('screen_manager/translations')
 def verify_translations(root):
     """Use the unchanged upstream generator with its real checkout-relative paths."""
     root = Path(root)
-    component = root / 'components/smart_display'
+    component = root / 'components_7cbox/smart_display'
     spec = importlib.util.spec_from_file_location('checkout_screen_text_gen', component / 'screen_text_gen.py')
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
@@ -61,7 +61,7 @@ def prepare(destination, source=ROOT, *, device_name=None, friendly_name=None):
     codes = verify_translations(source)
     destination.mkdir()
     try:
-        for name in ('packages', 'components', 'fonts', 'vendor', 'checkout'):
+        for name in ('packages', 'components', 'components_7cbox', 'fonts', 'vendor', 'checkout'):
             shutil.copytree(source / name, destination / name, ignore=shutil.ignore_patterns('__pycache__', '.esphome', 'secrets.yaml', '.git'))
         shutil.copytree(source / TRANSLATIONS, destination / TRANSLATIONS)
         if verify_translations(destination) != codes:

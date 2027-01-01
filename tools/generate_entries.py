@@ -73,7 +73,7 @@ external_components:
       type: git
       url: {repo}.git
       ref: ${{GITHUB_REF}}
-      path: components
+      path: {"components_7cbox" if board == "waveshare7cbox" else "components"}
     refresh: 0s
     components: [{", ".join(components(board))}]
 '''
@@ -123,7 +123,7 @@ packages:
 external_components:
   - source:
       type: local
-      path: ../components
+      path: ../{"components_7cbox" if board == "waveshare7cbox" else "components"}
     components: [{", ".join(components(board))}]
 
 api:

@@ -21,6 +21,6 @@ external_components:
       type: git
       url: https://github.com/mszabo79/homeassistant_espscreen.git
       ref: ${GITHUB_REF}
-      path: components
+      path: components_7cbox
     refresh: 0s
     components: [waveshare_7c_io, sd_card, smart_display]

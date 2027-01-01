@@ -227,3 +227,28 @@ Offline evidence: local V0.56 candidate (not a fresh clone of the published comm
 - Full upstream compatibility of inherited shared component
   changes remains unverified.
 - No upstream pull request submitted.
+
+## V061 - Board-specific component isolation (2027-01-01)
+
+- Stable firmware reference: V059.
+- Stable Manager reference: V060.
+- Original shared SD and Smart Display components restored
+  byte-for-byte to upstream reference 240874417.
+- Board-specific components isolated under components_7cbox.
+- Isolated SD sources: 6/6 identical.
+- Isolated Smart Display sources: 405/405 identical.
+- Isolated GPIO sources: 4/4 identical.
+- Independent source audit: 415/415 PASS.
+- Remote and local component routing updated.
+- Other generated board configurations unchanged.
+- Native integration and checkout tests: 12/12 PASS.
+- Board entries: 37/37 PASS.
+- Generated board kit: 145/145 PASS.
+- No intentional firmware runtime behavior changes.
+- No new diagnostic functions.
+- Manager default firmware remains pinned to validated V059.
+- Separate development branch preserves stable V060.
+- Actual ESPHome component loading, target compilation,
+  WASM compatibility and hardware validation remain pending.
+- Full component copies are an interim isolation strategy,
+  not the final upstream architecture.

@@ -203,9 +203,6 @@ class Renderer {
     if (header_root) lv_obj_delete(header_root);
     *this = Renderer{};
   }
-#ifdef ESP_PLATFORM
-  void draw(const Surface &surface, const View &view, void (*on_leading)());
-#else
   void draw(const Surface &surface, const View &view, void (*on_leading)()) {
     auto *room_label = surface.title, *time_label = surface.clock_anchor, *tile_grid = surface.grid;
     const auto *header_text_font = surface.text_font, *header_icon_font = surface.icon_font;
@@ -550,6 +547,5 @@ class Renderer {
     set_visible(header_ring, dial_on);
     for (auto *hand : header_hands) set_visible(hand, dial_on);
   }
-#endif
 };
 }  // namespace page_header
