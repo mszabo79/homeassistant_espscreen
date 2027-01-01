@@ -178,3 +178,52 @@ Offline evidence: local V0.56 candidate (not a fresh clone of the published comm
 - No firmware or hardware configuration changes.
 - GitHub Actions end-to-end verification remains pending.
 - No firmware rebuild, flashing or Manager reinstall required.
+
+## V060 - Stable Manager integration (2027-01-01)
+
+### Validated V059 firmware
+- Firmware revision: 3e91ee76b02fb43e92af11fb6578decc4a74ae4c
+- ESPHome 2026.11.2, Tessera firmware 0.88.0.
+- Target compilation and USB installation: PASS.
+- LCD operation at 20 MHz: PASS.
+- Both speakers and media playback: PASS.
+- Touchscreen, SD card, Wi-Fi and HA connection: PASS.
+- Normal OTA update: PASS.
+- Automatic HA reconnection after OTA reboot: PASS.
+- USB serial monitor disconnected during the expected reboot.
+- Safe mode OTA, acoustic microphone validation, battery
+  and RTC remain untested.
+
+### Observed internal RAM improvement
+- Boot: 80688 -> 86776 bytes free.
+- Layout loaded: 60428 -> 64364 bytes free.
+- Media playback: 32020 -> 39756 bytes free.
+- Before successful OTA: 49300 bytes free.
+- Minimum observed before OTA: 31168 bytes.
+- Minimum remaining loop stack before OTA: 9012 bytes.
+- Measurements were taken under comparable but not identical
+  workloads. OTA transfer memory minimum was not captured.
+
+### Manager integration
+- Default 7C-BOX firmware revision updated to validated V059.
+- Existing pinned profiles remain protected from upstream
+  release changes.
+- Other board version handling remains unchanged.
+- No firmware runtime changes.
+- No additional diagnostic functions.
+- No firmware rebuild or reflash required.
+
+### Local regression verification
+- Native integration and checkout tests: 12/12 PASS.
+- Board entries: 37/37 PASS.
+- Generated board kit: 145/145 PASS.
+- Git diff check: PASS.
+- Initial test import failure resolved by activating the
+  existing .venv-tessera-test environment (aiohttp 3.14.5).
+- Raw hardware logs retained locally, excluded from publication.
+
+### Remaining limitations
+- V060 Manager deployment has not been physically tested.
+- Full upstream compatibility of inherited shared component
+  changes remains unverified.
+- No upstream pull request submitted.

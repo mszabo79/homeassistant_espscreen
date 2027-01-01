@@ -1,5 +1,6 @@
 """Offline native discovery and profile regression; no network or device access."""
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'screen_manager/app'))
@@ -50,3 +51,21 @@ class Native7CBox(unittest.TestCase):
         expected = [key for key in core.BOARD_KEYS if key != 'waveshare7cbox']
         self.assertEqual(list(firmware.offered('2026.11.1')), expected)
         self.assertEqual(list(firmware.offered('2026.11.2')), list(core.BOARD_KEYS))
+
+    def test_validated_default_revision(self):
+        self.assertEqual(REVISION, '3e91ee76b02fb43e92af11fb6578decc4a74ae4c')
+
+    def test_existing_box_pin_survives_upstream_release_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manager = firmware.Firmware(directory, directory)
+            profile = installation_yaml(dict(board='waveshare7cbox', name='test-box', friendly_name='Test box'))
+            path = Path(directory) / 'test-box.yaml'
+            for revision in (REVISION, '9994b4d8a2dd31d894ded90d9ef5bd142824961c'):
+                original = profile.replace(REVISION, revision)
+                path.write_text(original)
+                for branch in ('main', 'dev', 'screens-v99.0.0'):
+                    self.assertFalse(manager.set_branch(path.name, branch))
+                    self.assertEqual(path.read_text(), original)
+                self.assertTrue(manager.set_language(path.name, 'hu'))
+                self.assertIn(f'ref: {revision}', path.read_text())
+                self.assertIn(f'GITHUB_REF: "{revision}"', path.read_text())
