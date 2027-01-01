@@ -1,0 +1,42 @@
+"""Offline native discovery and profile regression; no network or device access."""
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'screen_manager/app'))
+import core
+from core.discovery import discover_screens
+from core.installation import installation_yaml
+from core import release
+import firmware
+
+class Native7CBox(unittest.TestCase):
+    def test_discovery(self):
+        registry = [dict(entity_id='text.test_tile_settings', platform='esphome', original_name='Tile settings', device_id='d'),
+                    dict(entity_id='sensor.test_board', platform='esphome', original_name='Screen board', device_id='d')]
+        states = {'text.test_tile_settings': {'state':'ready'}, 'sensor.test_board': {'state':'waveshare7cbox'}}
+        screen, = discover_screens(registry, states, [{'id':'d','name':'Test'}], [])
+        self.assertEqual(core.board_of(screen), 'waveshare7cbox')
+        shape = core.SHAPES['waveshare7cbox']
+        self.assertEqual((shape['width'], shape['height']), (800,480))
+        self.assertEqual(shape['catalog']['inch'], 7.0)
+        self.assertEqual(shape['catalog']['touch'], 'GT911')
+
+    def test_version_gate(self):
+        self.assertNotIn('waveshare7cbox', firmware.offered('2026.11.1'))
+        self.assertIn('waveshare7cbox', firmware.offered('2026.11.2'))
+
+    def test_native_profile_release(self):
+        old_channel, old_version = release.channel(), release.app_version()
+        try:
+            release.set_channel('main'); release.set_version('99.0.0')
+            profile = installation_yaml(dict(board='waveshare7cbox', name='test-box', friendly_name='Test box'))
+            self.assertIn('files: [packages/waveshare7cbox.yaml]', profile)
+            self.assertIn('ref: screens-v99.0.0', profile)
+            self.assertIn('GITHUB_REF: "screens-v99.0.0"', profile)
+        finally:
+            release.set_channel(old_channel); release.set_version(old_version)
+
+    def test_other_boards_version_gate_unchanged(self):
+        expected = [key for key in core.BOARD_KEYS if key != 'waveshare7cbox']
+        self.assertEqual(list(firmware.offered('2026.11.1')), expected)
+        self.assertEqual(list(firmware.offered('2026.11.2')), list(core.BOARD_KEYS))
