@@ -1,7 +1,8 @@
 # Official ESPHome distribution: compiler, ESP-IDF, esptool and OTA CLI included. At its digest as well as its version:
 # every Home Assistant builds this image itself, and the digest is the one image those bytes are, whatever happens to the
 # tag (docs/RELEASING.md, "Libraries a screen builds with"). It moves only with the ESPHome, on purpose.
-FROM ghcr.io/esphome/esphome:2026.11.1@sha256:eb1a5383cb1ce62df8683d7d728deaa5d8d78f0de0c6dccc9e3215cda53a1c6f
+ARG ESPHOME_BASE=ghcr.io/esphome/esphome:2026.11.2@sha256:1898bdecfa289519a5a345178f33a10b9d90fee0600d85349660733098bd1e70
+FROM ${ESPHOME_BASE}
 ARG BUILD_VERSION
 ARG BUILD_ARCH
 # The Supervisor passes BUILD_ARCH (aarch64, amd64). The image GitHub builds for Docker (docker.yml) builds both

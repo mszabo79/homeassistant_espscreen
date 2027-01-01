@@ -127,3 +127,24 @@ Restored upstream hw_build.py byte-for-byte; moved HW_ECHO_CANCEL to the 7C-only
 - Synchronized board kit and local checkout converter; added regression for source/ref/refresh parity. No original application or Manager source changed. No runtime audio settings changed.
 - 32 targeted unittest tests passed (including native discovery, local checkout, HW, globals, audio variants, ES7210 and AEC startup, board declarations). Entry generator 37 boards PASS; board kit 145 files PASS.
 - Added Hungarian compile-only handoff. ESPHome executable absent here; target validation/build not run. Existing uniform-floor test conflict and full regression remain open; inherited SD and linker modifications retained. No flash authorized.
+# V0.57 Manager integration — 2027-01-01
+
+Append this record to the existing cumulative PROJECT_LOG.md when applying the patch.
+
+Firmware reference: published V0.56 commit 9994b4d8a2dd31d894ded90d9ef5bd142824961c; upstream 240874417, Tessera firmware 0.88.0. No firmware source or hardware YAML changes in this patch.
+
+Changes: board-specific source module, installation YAML routing, exact fork/package recognition in profile metadata, ESPHome base image 2026.11.2, regression assertions. Other boards retain original release routing. Fork package is pinned to the V0.56 commit, including GITHUB_REF. Existing profiles are not rewritten by this patch. New installation profiles still generate new credentials; do not use that workflow for the existing panel.
+
+Offline evidence: local V0.56 candidate (not a fresh clone of the published commit), 10/10 7cbox tests, language region 13 pass/1 skip, Wi-Fi hotspot 9 pass, board entries 37 and board kit 145 checks pass. Patch reverse-check passed. Docker unavailable; base image digest, image build, dependency compatibility, remote package resolution and HA deployment not tested. Existing profile association and migration require actual HA configuration evidence. No claim of full regression or release readiness.
+
+### V0.57 validation update
+
+- ESPHome 2026.11.2 base image pinned by SHA256.
+- AMD64 Manager Docker build: PASS, all 17 steps.
+- Python dependencies, syntax and board catalog: PASS.
+- Isolated Manager server: HTTP 200, health endpoint OK.
+- Existing upstream development mode used without source changes.
+- ARM64 build and real Supervisor integration remain unverified.
+- Existing configuration migration and profile association remain open.
+- No firmware compilation or flashing performed.
+- Local Docker environment removed after validation.

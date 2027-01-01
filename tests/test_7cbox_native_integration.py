@@ -8,6 +8,8 @@ from core.discovery import discover_screens
 from core.installation import installation_yaml
 from core import release
 import firmware
+from board_7cbox_source import SOURCE, REVISION
+from firmware.profile_yaml import profile_meta
 
 class Native7CBox(unittest.TestCase):
     def test_discovery(self):
@@ -31,8 +33,16 @@ class Native7CBox(unittest.TestCase):
             release.set_channel('main'); release.set_version('99.0.0')
             profile = installation_yaml(dict(board='waveshare7cbox', name='test-box', friendly_name='Test box'))
             self.assertIn('files: [packages/waveshare7cbox.yaml]', profile)
-            self.assertIn('ref: screens-v99.0.0', profile)
-            self.assertIn('GITHUB_REF: "screens-v99.0.0"', profile)
+            self.assertIn(f'url: {SOURCE}', profile)
+            self.assertIn(f'ref: {REVISION}', profile)
+            self.assertIn(f'GITHUB_REF: "{REVISION}"', profile)
+            self.assertEqual(profile_meta(profile)['package'], 'packages/waveshare7cbox.yaml')
+            self.assertTrue(profile_meta(profile)['screen'])
+            other = installation_yaml(dict(board='cyd', name='test-cyd', friendly_name='Test CYD'))
+            self.assertIn('ref: screens-v99.0.0', other)
+            self.assertIn('url: https://github.com/MaxGramser/homeassistant_espscreen', other)
+            self.assertFalse(profile_meta(profile.replace(SOURCE, SOURCE + '-other'))['screen'])
+            self.assertFalse(profile_meta(profile.replace('packages/waveshare7cbox.yaml', 'packages/cyd.yaml'))['screen'])
         finally:
             release.set_channel(old_channel); release.set_version(old_version)
 

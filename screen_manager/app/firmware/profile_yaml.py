@@ -11,6 +11,7 @@ import yaml
 import atomic
 from board_file import ENTRY
 from core import REPO
+from board_7cbox_source import is_box_package
 
 
 class LenientLoader(yaml.CSafeLoader if getattr(yaml, '__with_libyaml__', False) else yaml.SafeLoader):
@@ -48,7 +49,7 @@ def profile_meta(text):
         return value if isinstance(value, str) else None
 
     # 'screen': the profile pulls this project's board package, so it is one of ours (not any ESPHome device).
-    ours = [entry for entry in mapping(data, 'packages').values() if isinstance(entry, dict) and REPO in str(entry.get('url', ''))]
+    ours = [entry for entry in mapping(data, 'packages').values() if isinstance(entry, dict) and (REPO in str(entry.get('url', '')) or is_box_package(entry))]
     key = mapping(mapping(data, 'api'), 'encryption').get('key')
     return {'node': resolve(block.get('name')), 'friendly': resolve(block.get('friendly_name')),
             'screen': bool(ours), 'api_key': key if isinstance(key, str) else None, 'package': board_package(ours, substitutions),

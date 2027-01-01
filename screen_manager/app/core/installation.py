@@ -8,6 +8,7 @@ import board_file
 import chip_revision
 from i18n import t
 from core.release import ref, REF, REPO
+from board_7cbox_source import BOARD, SOURCE, REVISION
 from core.screens import BOARD_KEYS, ORIENTATIONS, SHAPES
 
 __all__ = ('hotspot_name', 'installation_yaml', 'old_hotspot_name')
@@ -59,6 +60,10 @@ def installation_yaml(data):
     # runs in another channel.
     if ref() != REF or added:
         own['GITHUB_REF'] = ref()
+    package_repo, package_ref = REPO, ref()
+    if board == BOARD:
+        package_repo, package_ref = SOURCE, REVISION
+        own['GITHUB_REF'] = REVISION
     if added:
         own['BOARD_ID'] = board   # over the maker's own word, so it never reads as a board of Tessera's
     own_lines = ''.join(f'  {key}: {quote(value)}\n' for key, value in own.items())
@@ -88,8 +93,8 @@ esphome:
 
 packages:
   display:
-    url: {REPO}
-    ref: {ref()}
+    url: {package_repo}
+    ref: {package_ref}
     files: [{entry}]
     refresh: 0s
 {board_line}  local_overrides: !include {name}.local.yaml
