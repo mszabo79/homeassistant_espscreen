@@ -30,6 +30,15 @@
       ]
     },
     {
+      "key": "waveshare7cbox",
+      "dpi": 133,
+      "look": "standard",
+      "tier": "full",
+      "boards": [
+        "waveshare7cbox"
+      ]
+    },
+    {
       "key": "cyd",
       "dpi": 143,
       "look": "compact",
