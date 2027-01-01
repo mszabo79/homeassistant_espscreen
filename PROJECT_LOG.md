@@ -167,3 +167,14 @@ Offline evidence: local V0.56 candidate (not a fresh clone of the published comm
 - V056 remote build ESPHome 2026.11.2 / IDF 5.5.6 PASS; image 5370096 bytes, config hash 357a98ad. OTA authentication and preparation PASS, TCP/UDP failed. Serial evidence: 166–168 s OTA timeout, internal heap minimum 928 B, Wi-Fi 1700 B allocation failure with 3732 B internal free, 2094 failures since boot, PSRAM 9739020 B, loop stack minimum free 7764 B. No reset trace in supplied serial segment; user observed apparent restart. Cause of initial memory pressure not proven.
 - Board-only loop stack 16384 -> 14336 (2048 B static saving expected, estimated remaining stack margin 5716 B for observed workload, not worst-case proof); existing vendor CPU scratch placement option feed_buf_in_psram enabled (conditional allocation, no guaranteed saving). Native ESPHome safe-mode button for maintenance fallback; no custom OTA handler or diagnostics. Wi-Fi buffers, LCD DMA, clocks, AFE algorithm, DMA buffers and shared Tessera code unchanged. Safe mode is not proof of normal OTA reliability.
 - Offline checks against archived V056 candidate: patch apply/reverse check PASS, 10 existing checkout/native integration tests PASS, 37 generated entries and 145 board kit files match, YAML structural checks PASS. Exact V058 branch and target toolchain not available in runtime; no target build, full ESPHome validation or hardware test performed. V056 remains rollback reference. Do not publish binaries. No Manager reinstall required for existing profile; new install wizard remains pinned to V056 until explicitly updated later.
+
+### V0.59 — CI compatibility fix
+
+- Restored the original upstream Dockerfile FROM syntax.
+- Preserved ESPHome 2026.11.2 and its exact SHA256 digest.
+- Local Dockerfile parsing, Preview/CI version extraction,
+  prebuilt image extraction and git diff checks passed.
+- Original workflows and application code remain unchanged.
+- No firmware or hardware configuration changes.
+- GitHub Actions end-to-end verification remains pending.
+- No firmware rebuild, flashing or Manager reinstall required.
