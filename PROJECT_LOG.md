@@ -148,3 +148,17 @@ Offline evidence: local V0.56 candidate (not a fresh clone of the published comm
 - Existing configuration migration and profile association remain open.
 - No firmware compilation or flashing performed.
 - Local Docker environment removed after validation.
+
+### V0.58 deployment candidate — 2027-01-01
+
+- V0.56 firmware remains pinned at 9994b4d8a2dd31d894ded90d9ef5bd142824961c. V0.57 Manager GitHub Docker workflow #1 at c81094b reported Success (2m32s); prior AMD64 isolated server PASS. No physical firmware change.
+- Added separate tag-triggered publication workflow with per-architecture Supervisor labels, ESPHome version check, import and catalog checks, isolated HTTP health check before pushing each image. Original workflow and application code unchanged. Added distinct add-on name, manual boot and architecture-specific GHCR image reference; retained upstream app version and slug (repository hash separates apps).
+- Offline checks: YAML parse, architecture mapping, tag trigger, patch apply and reverse check PASS against local candidate config. Exact remote V057 commit not fetched. No new container build, registry publication, Supervisor installation or migration tested. Public distribution requires license review of actual image/base and source obligations; no firmware binary publication authorized. Tag must not be pushed until cleared.
+- Original docs/RELEASING.md confirms separate data, shared ESPHome folder and port conflict; docs/PAGES.md confirms layout export excludes connection credentials. Startup may restore missing override YAML even with no release channel (firmware/edits.py). Backup shared configuration before start. Do not copy entire add-on data or generate new keys. Native layout import is a draft; review grid before save/send. Existing local YAML profile shape still unknown.
+
+### V0.58 R2 — native Supervisor installation
+
+- V058 review identified shallow Git history and partial multi-architecture publication risks. Full base-image redistribution rights and corresponding-source obligations remain unverified. Removed the new publication workflow and GHCR image reference instead of distributing unreviewed binaries. Original Tessera Docker workflow and V057 application code remain unchanged.
+- Retained separate app name, sidebar title, manual boot and both supported architectures. Supervisor builds locally using the existing pinned Dockerfile. No new laptop tools, firmware builds or flashing required.
+- Offline checks: patch apply/reverse and git diff --check PASS on reconstructed V058 deployment files; parsed config identical except removed image reference. Actual Supervisor installation and free-space requirement not verified. Prior GitHub Docker workflow success is retained as build evidence, not a deployment test.
+- Deployment gate: verified off-device backup, layout exports, sufficient free storage, old Manager stopped with watchdog disabled before new Manager starts. Shared ESPHome configuration must be preserved; no new credentials or automatic firmware updates. Existing profile association remains unverified.
