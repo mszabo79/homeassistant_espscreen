@@ -252,3 +252,11 @@ Offline evidence: local V0.56 candidate (not a fresh clone of the published comm
   WASM compatibility and hardware validation remain pending.
 - Full component copies are an interim isolation strategy,
   not the final upstream architecture.
+
+## V0.63 – scope clarification and documentation
+
+Original goal remains full 7C-BOX integration with the unmodified upstream Manager. The fork is temporary. V0.62 remote audit passed at c9e67aaa7; local code generation passed previously. No new target build or hardware test claimed. Minimize branches, duplicated components and CI resources; retain working fallback references. Documentation-only change; dependency audit and upstream import implementation remain open.
+
+## V0.63 consolidated build evidence (2027-01-02)
+
+User-reported target build PASS, ESPHome 2026.11.2, 5,368,440 bytes image, 209,063 bytes DIRAM. MAP/BIN audit PASS: font range 0x1000..0xc60dd, two low-address segments, checksum valid. Local own-board ZIP import and profile generation passed. Shared smart_display and sd_card sources consolidated. Local staging no longer copies the legacy isolated component tree. Remote legacy routes retained; no physical V0.63 test or upstream acceptance yet. Preview artifacts may be stale; do not release a Manager from this branch without rebuilding and validating them.

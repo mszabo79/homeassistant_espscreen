@@ -1,3 +1,17 @@
+# Tessera – Waveshare ESP32-S3-Touch-LCD-7C-BOX integration
+
+**Unofficial, board-specific compatibility fork; not a replacement for Tessera.**
+
+This project supports the exact Waveshare ESP32-S3-Touch-LCD-7C-BOX (7-inch ESP32-S3 touch display). The original goal is full operation through the unmodified upstream Tessera Screen Manager. The fork and its compatibility Manager are temporary development, testing and usage fallbacks until that goal is verified.
+
+- [Original Tessera by Max Gramser](https://github.com/MaxGramser/homeassistant_espscreen)
+- [Official Waveshare hardware documentation](https://docs.waveshare.com/ESP32-S3-Touch-LCD-7C-BOX)
+- [Integration scope and status](docs/WAVESHARE_7C_BOX.md)
+
+The upstream README follows unchanged. Its installation links refer to upstream Tessera, not a verified installation path for this board.
+
+---
+
 <p align="center">
   <a href="https://tessera-maxgramser.on-forge.com"><img src="docs/images/show-hero.jpg" width="100%" alt="Tessera on a 10-inch and a 4-inch screen: a console with rings for the heating, a lamp, the music and the robot vacuum, the garden camera, curtains and scenes, and an album cover that fills its tile"></a>
 </p>

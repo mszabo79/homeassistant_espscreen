@@ -16,7 +16,7 @@ packages:
 external_components:
   - source:
       type: local
-      path: ../components_7cbox
+      path: ../components
     components: [waveshare_7c_io, sd_card, smart_display]
 
 api:

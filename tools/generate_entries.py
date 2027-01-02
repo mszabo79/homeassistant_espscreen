@@ -123,7 +123,7 @@ packages:
 external_components:
   - source:
       type: local
-      path: ../{"components_7cbox" if board == "waveshare7cbox" else "components"}
+      path: ../components
     components: [{", ".join(components(board))}]
 
 api:

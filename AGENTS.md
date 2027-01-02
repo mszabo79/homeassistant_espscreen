@@ -343,3 +343,7 @@ the same blank line and rule.
 
 On the owner's machine, git-ignored `.esphome/owner-access.md` says how to reach their Home Assistant and screens for
 lookups and tests. If that file is missing you are not on the owner's machine: ask, don't guess.
+
+## 7C-BOX fork scope
+
+Preserve upstream rules above. Follow docs/WAVESHARE_7C_BOX.md; minimize divergence, branches and redundant CI. The original Manager is the integration target.
